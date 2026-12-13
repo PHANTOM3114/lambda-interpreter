@@ -1,6 +1,6 @@
 package terms
 
-object terms:
+object expressions:
 
   sealed trait Expression
 

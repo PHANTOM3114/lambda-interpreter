@@ -1,6 +1,6 @@
 package printer
 
-import terms.terms.Expression
+import terms.expressions.Expression
 
 def termPrinter(expressionToPrint: Expression): String =
   expressionToPrint.toString
