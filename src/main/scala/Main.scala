@@ -1,5 +1,5 @@
 import printer.*
-import terms.terms.*
+import terms.expressions.*
 
 @main def main(): Unit =
   println("--- Printer placeholder test ---")
