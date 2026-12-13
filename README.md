@@ -64,7 +64,7 @@ sbt "run --input input.txt --output output.txt"
 - **Negative step limits (L1-7)** — TBD. Describe how the API rejects or rules out negative limits.
 
 <!-- Optional Level 5.
-- **Free variables (L5-1)** — TBD. Describe their representation and how open terms are compared.
+- **Free variables (L5-1)** — TBD. Describe their representation and how open expressions are compared.
 -->
 
 <!-- Optional Level 6.
@@ -88,14 +88,14 @@ sbt "run --input input.txt --output output.txt"
 
 | Requirement | Implementation (file → symbol) | Tests (file → test name) | Owner |
 |-------------|--------------------------------|--------------------------|-------|
-| L1-1 | `src/main/scala/terms/terms.scala` → `Expression`, `Variable`, `Application`, `Abstraction` | TBD → "TBD" | @PHANTOM3114 |
+| L1-1 | `src/main/scala/terms/expressions.scala` → `Expression`, `Variable`, `Application`, `Abstraction` | TBD → "TBD" | @PHANTOM3114 |
 | L1-2 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
 | L1-3 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
 | L1-4 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
 | L1-5 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
 | L1-6 | TBD → TBD | TBD → "TBD" | @PHANTOM3114 |
 | L1-7 | TBD → TBD | TBD → "TBD" | @PHANTOM3114 |
-| L1-8 | `src/main/scala/printer/printer.scala` → `termPrinter`<br>`src/main/scala/terms/terms.scala` → `Variable.toString`, `Application.toString`, `Abstraction.toString` | TBD → "TBD" | @PHANTOM3114 |
+| L1-8 | `src/main/scala/printer/printer.scala` → `termPrinter`<br>`src/main/scala/terms/expressions.scala` → `Variable.toString`, `Application.toString`, `Abstraction.toString` | TBD → "TBD" | @PHANTOM3114 |
 | P1-1 | n/a | TBD → "P1-1 TBD" | @TBD |
 | P1-2 | n/a | TBD → "P1-2 TBD" | @TBD |
 | P1-3 | n/a | TBD → "P1-3 TBD" | @TBD |

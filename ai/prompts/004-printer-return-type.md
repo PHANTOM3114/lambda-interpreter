@@ -33,6 +33,8 @@ def termPrinter(expressionToPrint: Expression): String =
 
 The assistant traced the type errors to `print`, which returns `Unit`. Mykhailo had proposed delegation. The assistant recommended removing the match and calling `toString` on the whole expression so dynamic dispatch selects the override. The consultation changed no files and produced no commit.
 
+The implementation from [PROMPT-005](005-delegate-term-printer.md) applied this recommendation in `src/main/scala/printer/printer.scala`. Mykhailo committed it in [`6c6553ef6da36d284122e2a9b062394def00eac4`](https://github.com/PHANTOM3114/lambda-interpreter/commit/6c6553ef6da36d284122e2a9b062394def00eac4) (`L1-8 completed`).
+
 The session also used the scala-worker skill, which has not yet been exported to the repository.
 
 ## Manual changes afterwards

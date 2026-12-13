@@ -41,10 +41,12 @@
 
 The assistant recommended one sealed trait with three case classes. A common type lets either operand of an application be any λ-term. The assistant also explained that a nested class needs explicit inheritance to be a subtype of its enclosing trait. The consultation produced no files or commits.
 
+Mykhailo later committed the shared `Expression` hierarchy in `src/main/scala/terms/terms.scala` in [`8d74893aa90c2cfe9ad0eba8fa9ba21bdb5895bd`](https://github.com/PHANTOM3114/lambda-interpreter/commit/8d74893aa90c2cfe9ad0eba8fa9ba21bdb5895bd) (`L1-1 completed`).
+
 The scala-worker skill was active in addition to `AGENTS.md`. Its configuration has not yet been exported to the repository.
 
 ## Manual changes afterwards
 
 Mykhailo used `Expression` as the common type in `src/main/scala/terms/terms.scala`. The first draft reviewed in [PROMPT-002](002-term-model-review.md) still nested the classes inside the trait. After that review, Mykhailo moved the three case classes alongside the trait in `object terms` and made each one extend `Expression`.
 
-The working copy on branch `L1-1` now represents a variable by its name and an application by two terms. The abstraction still permits any expression in the binder position. These edits are uncommitted.
+An intermediate draft on branch `L1-1` represented a variable by its name and an application by two terms. It still allowed any expression in the binder position. Before committing, Mykhailo narrowed the binder type to `Variable`, as described in PROMPT-002.

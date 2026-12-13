@@ -17,6 +17,8 @@ Mykhailo had already chosen to override `toString` in the three case classes in 
 
 The review identified the extra parentheses around the binder in `(λ(x).((x) (y)))` and the duplicated formatting logic in the printer. The assistant changed no files and created no commit.
 
+Mykhailo later committed the revised `toString` overrides in `src/main/scala/terms/terms.scala` in [`6c6553ef6da36d284122e2a9b062394def00eac4`](https://github.com/PHANTOM3114/lambda-interpreter/commit/6c6553ef6da36d284122e2a9b062394def00eac4) (`L1-8 completed`).
+
 The session also used the scala-worker skill, which has not yet been exported to the repository.
 
 ## Manual changes afterwards

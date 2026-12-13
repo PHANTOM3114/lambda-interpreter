@@ -38,6 +38,8 @@ object terms:
 
 The review identified three issues. The nested classes depended on an enclosing `Expression` instance, the application stored a string instead of two terms, and the abstraction was commented out. The assistant also pointed out that evaluation and substitution fall outside L1-1. The review produced no files or commits.
 
+Mykhailo committed the revised model in `src/main/scala/terms/terms.scala` in [`8d74893aa90c2cfe9ad0eba8fa9ba21bdb5895bd`](https://github.com/PHANTOM3114/lambda-interpreter/commit/8d74893aa90c2cfe9ad0eba8fa9ba21bdb5895bd) (`L1-1 completed`).
+
 The scala-worker skill was active in addition to `AGENTS.md`. Its configuration has not yet been exported to the repository.
 
 ## Manual changes afterwards
@@ -46,4 +48,4 @@ Mykhailo revised `src/main/scala/terms/terms.scala` by hand. He removed the oper
 
 After a follow-up review, Mykhailo narrowed the first parameter of `Abstraction` from `Expression` to `Variable`. The body remains an `Expression`. This ensures that an abstraction binds exactly one variable while allowing any λ-term as its body.
 
-The updated model satisfies L1-1. The sealed trait `Expression` has exactly three immutable case classes — `Variable`, `Application` and `Abstraction`. Both main source files compiled with Scala 3.6.2 on JDK 23 using `-release 21`. The implementation was still uncommitted at the time of this update.
+The updated model satisfies L1-1. The sealed trait `Expression` has exactly three immutable case classes — `Variable`, `Application` and `Abstraction`. Both main source files compiled with Scala 3.6.2 on JDK 23 using `-release 21`.
