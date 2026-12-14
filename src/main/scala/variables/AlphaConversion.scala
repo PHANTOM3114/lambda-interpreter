@@ -1,9 +1,9 @@
 package variables
 
+import FreeVariables.freeVars
 import scala.annotation.tailrec
 import scala.util.control.TailCalls.*
 import terms.terms.*
-import FreeVariables.freeVars
 
 object AlphaConversion:
 
@@ -41,7 +41,7 @@ object AlphaConversion:
         if name == from then done(Variable(to)) else done(expr)
       case Application(left, right) =>
         for
-          newLeft <- tailcall(renameRec(left, from, to))
+          newLeft  <- tailcall(renameRec(left, from, to))
           newRight <- tailcall(renameRec(right, from, to))
         yield Application(newLeft, newRight)
       case abs @ Abstraction(_, _) =>
@@ -49,13 +49,12 @@ object AlphaConversion:
 
   private def renameAbs(abs: Abstraction, from: String, to: String): TailRec[Expression] =
     val param = abs.variable.name
-    val body = abs.expression
+    val body  = abs.expression
     if param == from || !freeVars(body).contains(from) then done(abs)
     else if param == to then
       val fresh = freshName(param, allVars(body) + from + to)
       for
         renamedBody <- tailcall(renameRec(body, param, fresh))
-        finalBody <- tailcall(renameRec(renamedBody, from, to))
+        finalBody   <- tailcall(renameRec(renamedBody, from, to))
       yield Abstraction(Variable(fresh), finalBody)
-    else
-      tailcall(renameRec(body, from, to)).map(Abstraction(abs.variable, _))
+    else tailcall(renameRec(body, from, to)).map(Abstraction(abs.variable, _))

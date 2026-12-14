@@ -4,6 +4,7 @@ import scala.annotation.tailrec
 import terms.terms.*
 
 object FreeVariables:
+
   def freeVars(expr: Expression): Set[String] =
     @tailrec
     def loop(worklist: List[(Expression, Set[String])], acc: Set[String]): Set[String] =
