@@ -3,7 +3,7 @@ package variables
 import FreeVariables.freeVars
 import scala.annotation.tailrec
 import scala.util.control.TailCalls.*
-import terms.terms.*
+import terms.expressions.*
 
 object AlphaConversion:
 
