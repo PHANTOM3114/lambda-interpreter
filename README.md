@@ -95,8 +95,8 @@ sbt "run --input input.txt --output output.txt"
 | L1-5 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
 | L1-6 | TBD → TBD | TBD → "TBD" | @PHANTOM3114 |
 | L1-7 | TBD → TBD | TBD → "TBD" | @PHANTOM3114 |
-| L1-8 | `src/main/scala/printer/printer.scala` → `termPrinter`<br>`src/main/scala/terms/expressions.scala` → `Variable.toString`, `Application.toString`, `Abstraction.toString` | TBD → "TBD" | @PHANTOM3114 |
-| P1-1 | n/a | TBD → "P1-1 TBD" | @TBD |
+| L1-8 | `src/main/scala/printer/printer.scala` → `termPrinter`<br>`src/main/scala/terms/expressions.scala` → `Expression.toString`, `Variable.render`, `Application.render`, `Abstraction.render` | TBD → "TBD" | @PHANTOM3114 |
+| P1-1 | n/a | TBD → "P1-1 TBD" | @PHANTOM3114 |
 | P1-2 | n/a | TBD → "P1-2 TBD" | @TBD |
 | P1-3 | n/a | TBD → "P1-3 TBD" | @TBD |
 | P1-4 | n/a | TBD → "P1-4 TBD" | @TBD |
