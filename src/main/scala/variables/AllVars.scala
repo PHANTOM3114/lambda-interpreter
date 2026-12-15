@@ -1,7 +1,7 @@
 package variables
 
 import scala.annotation.tailrec
-import terms.terms.*
+import terms.expressions.*
 
 object AllVars:
 

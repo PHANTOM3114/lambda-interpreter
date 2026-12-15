@@ -4,7 +4,7 @@ import AllVars.allVars
 import FreeVariables.freeVars
 import FreshNames.freshName
 import scala.util.control.TailCalls.*
-import terms.terms.*
+import terms.expressions.*
 
 object Substitution:
 
