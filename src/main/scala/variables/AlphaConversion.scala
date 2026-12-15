@@ -1,7 +1,8 @@
 package variables
 
+import AllVars.allVars
 import FreeVariables.freeVars
-import scala.annotation.tailrec
+import FreshNames.freshName
 import scala.util.control.TailCalls.*
 import terms.terms.*
 
@@ -14,26 +15,6 @@ object AlphaConversion:
     else
       val renamedBody = renameRec(abs.expression, oldName, newName).result
       Some(Abstraction(Variable(newName), renamedBody))
-
-  def freshName(base: String, avoid: Set[String]): String =
-    @tailrec
-    def loop(candidate: String): String =
-      if !avoid.contains(candidate) then candidate
-      else loop(candidate + "'")
-    loop(base + "'")
-
-  private def allVars(expr: Expression): Set[String] =
-    @tailrec
-    def loop(worklist: List[Expression], acc: Set[String]): Set[String] =
-      worklist match
-        case Nil => acc
-        case Variable(name) :: rest =>
-          loop(rest, acc + name)
-        case Abstraction(Variable(name), body) :: rest =>
-          loop(body :: rest, acc + name)
-        case Application(left, right) :: rest =>
-          loop(left :: right :: rest, acc)
-    loop(List(expr), Set.empty)
 
   private def renameRec(expr: Expression, from: String, to: String): TailRec[Expression] =
     expr match
