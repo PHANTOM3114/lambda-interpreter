@@ -1,3 +1,5 @@
+package terms
+
 import org.scalacheck.*
 import org.scalacheck.Gen.lzy
 import terms.expressions.*
