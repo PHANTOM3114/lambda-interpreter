@@ -18,15 +18,16 @@ object AlphaEquivalence:
     def loop(worklist: List[Frame]): Boolean =
       worklist match
         case Nil => true
-        case Frame(Variable(x), Variable(y), envL, envR, _) :: rest =>
-          if sameVar(x, y, envL, envR) then loop(rest)
+        case Frame(Variable(x), Variable(y), envLeft, envRight, _) :: rest =>
+          if sameVar(x, y, envLeft, envRight) then loop(rest)
           else false
-        case Frame(Abstraction(vL, bodyL), Abstraction(vR, bodyR), envL, envR, d) :: rest =>
-          val nextFrame = Frame(bodyL, bodyR, envL.updated(vL.name, d), envR.updated(vR.name, d), d + 1)
+        case Frame(Abstraction(vLeft, bodyLeft), Abstraction(vRight, bodyRight), envLeft, envRight, d) :: rest =>
+          val nextFrame =
+            Frame(bodyLeft, bodyRight, envLeft.updated(vLeft.name, d), envRight.updated(vRight.name, d), d + 1)
           loop(nextFrame :: rest)
-        case Frame(Application(fL, aL), Application(fR, aR), envL, envR, d) :: rest =>
-          val fFrame = Frame(fL, fR, envL, envR, d)
-          val aFrame = Frame(aL, aR, envL, envR, d)
+        case Frame(Application(fLeft, aLeft), Application(fRight, aRight), envLeft, envRight, d) :: rest =>
+          val fFrame = Frame(fLeft, fRight, envLeft, envRight, d)
+          val aFrame = Frame(aLeft, aRight, envLeft, envRight, d)
           loop(fFrame :: aFrame :: rest)
         case _ => false
 
