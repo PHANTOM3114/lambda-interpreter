@@ -27,6 +27,11 @@ Functional Programming capstone project in Scala 3. The interpreter reduces unty
 - L1-5 — Capture-avoiding substitution
 - P1-2, P1-3 — Substitution properties
 
+**Mykhailo’s Level 4 responsibilities**
+
+- L4-1–L4-6 — Batch and interactive modes, result formatting, error handling, CLI options and separation of console I/O from the core.
+- P4-1–P4-3 — Property tests for single-line and batch processing.
+
 ## Claimed levels
 
 <!-- List exactly the levels submitted for grading. Level 1 is required. Level 4 requires Level 3. -->
@@ -44,8 +49,9 @@ sbt compile
 sbt test
 ```
 
-<!-- Optional Level 4. Remove the comment markers if claimed.
-## Run
+## Run the console (Level 4, in progress)
+
+Both modes currently return placeholders. They accept `--max-steps N` (non-negative, default `10000`), but do not evaluate terms yet.
 
 Start an interactive session. Enter one term per line and type `:quit` to exit.
 
@@ -53,12 +59,11 @@ Start an interactive session. Enter one term per line and type `:quit` to exit.
 sbt run
 ```
 
-Process a UTF-8 file with one term per line.
+Process a UTF-8 file with one term per line. The output file is created or overwritten.
 
 ```sh
 sbt "run --input input.txt --output output.txt"
 ```
--->
 
 ## Design decisions
 
@@ -142,18 +147,18 @@ Nine ScalaCheck properties cover P1-1 through P1-7. The tests use `src/main/scal
 | P3-4 | n/a | TBD → "P3-4 TBD" | @TBD |
 -->
 
-<!-- Optional Level 4 (requires Level 3). Remove the comment markers if claimed.
 ### Level 4 — Console interface
+
+In progress. Level 4 requires Level 3 and is not yet claimed for grading.
 
 | Requirement | Implementation (file → symbol) | Tests (file → test name) | Owner |
 |-------------|--------------------------------|--------------------------|-------|
-| L4-1 | TBD → TBD | TBD → "TBD" | @TBD |
-| L4-2 | TBD → TBD | TBD → "TBD" | @TBD |
-| L4-3 | TBD → TBD | TBD → "TBD" | @TBD |
-| L4-4 | TBD → TBD | TBD → "TBD" | @TBD |
-| L4-5 | TBD → TBD | TBD → "TBD" | @TBD |
-| L4-6 | TBD → TBD | TBD → "TBD" | @TBD |
-| P4-1 | n/a | TBD → "P4-1 TBD" | @TBD |
-| P4-2 | n/a | TBD → "P4-2 TBD" | @TBD |
-| P4-3 | n/a | TBD → "P4-3 TBD" | @TBD |
--->
+| L4-1 | `src/main/scala/cliParser/Batch.scala` → `Batch.packetHandler`<br>`src/main/scala/evaluation/Processing.scala` → `Processing.batch` | TBD → "TBD" | @PHANTOM3114 |
+| L4-2 | TBD — result formatting awaits parsing and normalization | TBD → "TBD" | @PHANTOM3114 |
+| L4-3 | `src/main/scala/cliParser/cliParser.scala` → `parseArgs`<br>`src/main/scala/cliParser/Batch.scala` → `Batch.packetHandler`<br>`src/main/scala/Main.scala` → `main` (term errors pending) | TBD → "TBD" | @PHANTOM3114 |
+| L4-4 | `src/main/scala/cliParser/Interactive.scala` → `Interactive.run`<br>`src/main/scala/Main.scala` → `run` (placeholder handler) | TBD → "TBD" | @PHANTOM3114 |
+| L4-5 | `src/main/scala/cliParser/cliParser.scala` → `parseArgs`, `parseMaxSteps`, `Options` | TBD → "TBD" | @PHANTOM3114 |
+| L4-6 | `src/main/scala/Main.scala` → `run`<br>`src/main/scala/evaluation/Processing.scala` → `Processing.line`, `Processing.batch` (interactive integration pending) | TBD → "TBD" | @PHANTOM3114 |
+| P4-1 | n/a | TBD → "P4-1 TBD" | @PHANTOM3114 |
+| P4-2 | n/a | TBD → "P4-2 TBD" | @PHANTOM3114 |
+| P4-3 | n/a | TBD → "P4-3 TBD" | @PHANTOM3114 |
