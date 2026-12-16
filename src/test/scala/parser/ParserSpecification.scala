@@ -40,7 +40,7 @@ object ParserSpecification extends Properties("Parser"):
 
   property("P3-3: extra whitespace preserves structural equality") = forAll(genExpression): (term) =>
     val printedTerm = termPrinter(term)
-    val whitespace = List(" ", "\t", "\n", "\r")
+    val whitespace  = List(" ", "\t", "\n", "\r")
 
     whitespace.forall: space =>
       val spacedTerm = printedTerm.flatMap: symbol =>
@@ -54,7 +54,7 @@ object ParserSpecification extends Properties("Parser"):
   property("P3-3: lambda symbol replacement preserves structural equality") = forAll(genExpression): (term) =>
     val printedTerm = termPrinter(term)
     val replacedTerm = printedTerm.map:
-      case 'λ' => '\\'
+      case 'λ'    => '\\'
       case symbol => symbol
 
     termParser.parseAll(replacedTerm) == Right(term)
