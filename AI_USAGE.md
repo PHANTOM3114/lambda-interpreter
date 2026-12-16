@@ -9,6 +9,7 @@ AI used: yes
 | Team member | Tool | Version | Model name or ID | Mode |
 |-------------|------|---------|------------------|------|
 | Mykhailo (@PHANTOM3114) | Codex | 26.1209.22210 (Codex Desktop) | GPT-6.3 Astra | coding agent |
+| Mykhailo (@PHANTOM3114) | Codex | 26.1212.32238 (Codex Desktop) | GPT-6.3 Astra | coding agent |
 | Mykhailo (@PHANTOM3114) | ChatGPT | 26.1209.22210 (Codex Desktop) | GPT-6.2 | chat |
 | Kira (@kira-hadetska) | Gemini | TBD | Gemini 4 Neon | chat |
 
