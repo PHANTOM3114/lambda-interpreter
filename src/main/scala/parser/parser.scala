@@ -16,10 +16,10 @@ private def isNameChar(c: Char, atStart: Boolean): Boolean =
   c match
     case letter if ('a' to 'z').contains(letter) || ('A' to 'Z').contains(letter) =>
       !atStart || letter.isLower
-    case '_' => !atStart
+    case '_'                                   => !atStart
     case digit if digit >= '0' && digit <= '9' => !atStart
-    case '\'' => false
-    case _ => false
+    case '\''                                  => false
+    case _                                     => false
 
 private val firstLetter = Parser.charWhere(c => isNameChar(c, atStart = true))
 private val nameChar    = Parser.charWhere(c => isNameChar(c, atStart = false))
