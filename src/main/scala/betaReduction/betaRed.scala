@@ -1,9 +1,8 @@
 package betaReduction
 
+import scala.util.control.TailCalls.*
 import terms.expressions.*
 import variables.Substitution.*
-
-import scala.util.control.TailCalls.*
 
 def betaStep(term: Expression): Option[Expression] =
   betaStepRec(term).result
@@ -22,4 +21,4 @@ private def betaStepRec(term: Expression): TailRec[Option[Expression]] =
     case Abstraction(Variable(name), body) =>
       tailcall(betaStepRec(body)).map:
         case Some(newBody) => Some(Abstraction(Variable(name), newBody))
-        case None => None
+        case None          => None

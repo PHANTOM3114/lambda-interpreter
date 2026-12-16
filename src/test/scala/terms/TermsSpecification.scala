@@ -1,7 +1,7 @@
 package terms
 
-import betaReduction.normalization
 import betaReduction.NormalizationResult.*
+import betaReduction.normalization
 import org.scalacheck.*
 import org.scalacheck.Prop.{forAll, propBoolean}
 import terms.expressions.*
@@ -28,7 +28,7 @@ object AlphaReflexivitySpecification extends Properties("Terms Alpha Reflexivity
         case None => false
         case Some(renamed) =>
           val pairs = List(
-            abstraction -> renamed,
+            abstraction                          -> renamed,
             Application(abstraction, expression) -> Application(renamed, expression),
             Application(expression, abstraction) -> Application(expression, renamed),
           )
