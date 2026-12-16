@@ -17,6 +17,7 @@ Functional Programming capstone project in Scala 3. The interpreter reduces unty
 - L1-6 — One β-reduction step in normal order
 - L1-7 — Normalization with a step limit
 - L1-8 — Printer
+- P1-1, P1-4 through P1-7 — α-equivalence, β-reduction and normalization properties
 
 **Kira’s Level 1 responsibilities**
 
@@ -24,6 +25,7 @@ Functional Programming capstone project in Scala 3. The interpreter reduces unty
 - L1-3 — α-conversion
 - L1-4 — α-equivalence
 - L1-5 — Capture-avoiding substitution
+- P1-2, P1-3 — Substitution properties
 
 ## Claimed levels
 
@@ -60,8 +62,8 @@ sbt "run --input input.txt --output output.txt"
 
 ## Design decisions
 
-- **Fresh names (F-7)** — TBD. Describe the inputs, the names excluded and the deterministic selection rule.
-- **Negative step limits (L1-7)** — TBD. Describe how the API rejects or rules out negative limits.
+- **Fresh names (F-7)** — `freshName(base, avoid)` starts with one apostrophe after `base` and appends another while the candidate belongs to `avoid`.
+- **Negative step limits (L1-7)** — A negative limit returns `Left(InvalidLimit)`. At the limit, including zero, a normal term yields `Right(Normal(term, steps, true))`; a remaining redex yields `Right(LimitReached(term, maxSteps))`. Earlier success sets `atLimit` to false.
 
 <!-- Optional Level 5.
 - **Free variables (L5-1)** — TBD. Describe their representation and how open expressions are compared.
@@ -86,23 +88,25 @@ sbt "run --input input.txt --output output.txt"
 
 ### Level 1 — Core
 
+Nine ScalaCheck properties cover P1-1 through P1-7. The tests use `src/main/scala/betaReduction/hasRedex.scala` to detect redexes independently of `betaStep`. Reference tests REF1, REF3–REF11 and REF13 are pending.
+
 | Requirement | Implementation (file → symbol) | Tests (file → test name) | Owner |
 |-------------|--------------------------------|--------------------------|-------|
-| L1-1 | `src/main/scala/terms/expressions.scala` → `Expression`, `Variable`, `Application`, `Abstraction` | TBD → "TBD" | @PHANTOM3114 |
-| L1-2 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
-| L1-3 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
-| L1-4 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
-| L1-5 | TBD → TBD | TBD → "TBD" | @kira-hadetska |
-| L1-6 | TBD → TBD | TBD → "TBD" | @PHANTOM3114 |
-| L1-7 | TBD → TBD | TBD → "TBD" | @PHANTOM3114 |
-| L1-8 | `src/main/scala/printer/printer.scala` → `termPrinter`<br>`src/main/scala/terms/expressions.scala` → `Expression.toString`, `Variable.render`, `Application.render`, `Abstraction.render` | TBD → "TBD" | @PHANTOM3114 |
-| P1-1 | n/a | TBD → "P1-1 TBD" | @PHANTOM3114 |
-| P1-2 | n/a | TBD → "P1-2 TBD" | @TBD |
-| P1-3 | n/a | TBD → "P1-3 TBD" | @TBD |
-| P1-4 | n/a | TBD → "P1-4 TBD" | @TBD |
-| P1-5 | n/a | TBD → "P1-5 TBD" | @TBD |
-| P1-6 | n/a | TBD → "P1-6 TBD" | @TBD |
-| P1-7 | n/a | TBD → "P1-7 TBD" | @TBD |
+| L1-1 | `src/main/scala/terms/expressions.scala` → `Expression`, `Variable`, `Application`, `Abstraction` | `src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-equivalence is reflexive"<br>`src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-conversion preserves alpha-equivalence" | @PHANTOM3114 |
+| L1-2 | `src/main/scala/variables/FreeVariables.scala` → `freeVars` | `src/test/scala/variables/VariablesProps.scala` → "P1-3: free variables after substitution follow set-theoretic law" | @kira-hadetska |
+| L1-3 | `src/main/scala/variables/AlphaConversion.scala` → `alphaConvert` | `src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-equivalence is reflexive"<br>`src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-conversion preserves alpha-equivalence" | @kira-hadetska |
+| L1-4 | `src/main/scala/variables/AlphaEquivalence.scala` → `alphaEq` | `src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-equivalence is reflexive"<br>`src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-conversion preserves alpha-equivalence" | @kira-hadetska |
+| L1-5 | `src/main/scala/variables/Substitution.scala` → `substitute` | `src/test/scala/variables/VariablesProps.scala` → "P1-2: substitution of non-free variable preserves term up to alpha-equivalence" | @kira-hadetska |
+| L1-6 | `src/main/scala/betaReduction/betaRed.scala` → `betaStep` | `src/test/scala/betaReduction/betaReductionSpecification.scala` → "P1-5: betaStep returns None exactly for normal forms"<br>`src/test/scala/betaReduction/betaReductionSpecification.scala` → "P1-5: normalization preserves normal forms in zero steps" | @PHANTOM3114 |
+| L1-7 | `src/main/scala/betaReduction/normalization.scala` → `normalization` | `src/test/scala/betaReduction/betaReductionSpecification.scala` → "P1-6: normalization respects the step limit" | @PHANTOM3114 |
+| L1-8 | `src/main/scala/printer/printer.scala` → `termPrinter`<br>`src/main/scala/terms/expressions.scala` → `Expression.toString`, `Variable.render`, `Application.render`, `Abstraction.render` | Pending printer tests | @PHANTOM3114 |
+| P1-1 | n/a | `src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-equivalence is reflexive"<br>`src/test/scala/terms/TermsSpecification.scala` → "P1-1: alpha-conversion preserves alpha-equivalence" | @PHANTOM3114 |
+| P1-2 | n/a | `src/test/scala/variables/VariablesProps.scala` → "P1-2: substitution of non-free variable preserves term up to alpha-equivalence" | @kira-hadetska |
+| P1-3 | n/a | `src/test/scala/variables/VariablesProps.scala` → "P1-3: free variables after substitution follow set-theoretic law" | @kira-hadetska |
+| P1-4 | n/a | `src/test/scala/betaReduction/betaReductionSpecification.scala` → "P1-4: Beta reduction preserves yielding new FV" | @PHANTOM3114 |
+| P1-5 | n/a | `src/test/scala/betaReduction/betaReductionSpecification.scala` → "P1-5: betaStep returns None exactly for normal forms"<br>`src/test/scala/betaReduction/betaReductionSpecification.scala` → "P1-5: normalization preserves normal forms in zero steps" | @PHANTOM3114 |
+| P1-6 | n/a | `src/test/scala/betaReduction/betaReductionSpecification.scala` → "P1-6: normalization respects the step limit" | @PHANTOM3114 |
+| P1-7 | n/a | `src/test/scala/terms/TermsSpecification.scala` → "P1-7: normalization is invariant under bound variable renaming" | @PHANTOM3114 |
 
 <!-- Optional Level 2. Remove the comment markers if claimed.
 ### Level 2 — Evaluation strategy picker
