@@ -10,11 +10,11 @@ object ParserSpecification extends Properties("Parser"):
 
   property("P3-1: parsing a printed term preserves structural equality") = forAll(genExpression): (term) =>
     val printed = termPrinter(term)
-    val parsed  = termParser.parseAll(printed)
+    val parsed  = parse(printed)
     parsed == Right(term)
 
   property("P3-2: parsing totality") = forAll(Arbitrary.arbitrary[String]): input =>
-    termParser.parseAll(input) match
+    parse(input) match
       case Right(_) => true
       case Left(_)  => true
 
@@ -27,7 +27,7 @@ object ParserSpecification extends Properties("Parser"):
           val group = printed.slice(open, close + 1)
           printed.patch(open, s"($group)", group.length)
 
-    variants.forall(input => termParser.parseAll(input) == Right(term))
+    variants.forall(input => parse(input) == Right(term))
 
   private def parenthesisPairs(printed: String): List[(Int, Int)] =
     val (_, pairs) = printed.iterator.zipWithIndex.foldLeft((List.empty[Int], List.empty[(Int, Int)])):
@@ -50,7 +50,7 @@ object ParserSpecification extends Properties("Parser"):
           case ' ' | '\t' | '\n' | '\r'     => s"$symbol$space"
           case _                            => symbol.toString
 
-      termParser.parseAll(s"$space$spacedTerm$space") == Right(term)
+      parse(s"$space$spacedTerm$space") == Right(term)
 
   property("P3-3: lambda symbol replacement preserves structural equality") = forAll(genExpression): (term) =>
     val printedTerm = termPrinter(term)
@@ -58,7 +58,7 @@ object ParserSpecification extends Properties("Parser"):
       case 'λ'    => '\\'
       case symbol => symbol
 
-    termParser.parseAll(replacedTerm) == Right(term)
+    parse(replacedTerm) == Right(term)
 
   property("P3-4: multi-parameter abstraction sugar desugars to nested abstractions") = forAll:
     (first: Variable, second: Variable, rest: List[Variable], body: Expression) =>
