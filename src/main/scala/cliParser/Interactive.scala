@@ -13,7 +13,7 @@ object Interactive:
     @tailrec
     def loop(): Either[String, Unit] =
       Try(Option(input.readLine())).toEither match
-        case Left(_)                      => Left("Cannot read standard input")
+        case Left(_)                     => Left("Cannot read standard input")
         case Right(None | Some(":quit")) => Right(())
         case Right(Some(line)) =>
           println(processLine(line))

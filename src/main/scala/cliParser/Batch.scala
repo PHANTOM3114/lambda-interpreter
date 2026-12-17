@@ -13,11 +13,12 @@ object Batch:
       val target = Path.of(output).toAbsolutePath
       if Files.exists(target) && Files.isSameFile(source, target) then Left("Input and output must be different files")
       else
-        val text   = Files.readString(source, UTF_8)
-        val result = Processing.batch(maxSteps, text)
-        Using(Files.newBufferedWriter(target, UTF_8)) { writer =>
+        val text = Files.readString(source, UTF_8)
+        Using(Files.newBufferedWriter(target, UTF_8))(writer =>
+          val result = Processing.batch(maxSteps, text)
           writer.write(result)
-        }.toEither.left
+          result.linesIterator.size
+        ).toEither.left
           .map(_ => s"Cannot write output file: $target")
-          .map(_ => s"Output file written successfully: $target (from $source, ${result.linesIterator.size} lines)")
+          .map(count => s"Output file written successfully: $target (from $source, $count lines)")
     }.toEither.left.map(_ => "Invalid file path or unreadable input file").flatten
