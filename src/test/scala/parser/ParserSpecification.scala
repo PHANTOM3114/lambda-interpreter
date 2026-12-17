@@ -3,7 +3,8 @@ package parser
 import org.scalacheck.*
 import org.scalacheck.Prop.forAll
 import printer.termPrinter
-import terms.generators.*
+import terms.expressions.*
+import terms.generators.{*, given}
 
 object ParserSpecification extends Properties("Parser"):
 
@@ -58,3 +59,13 @@ object ParserSpecification extends Properties("Parser"):
       case symbol => symbol
 
     termParser.parseAll(replacedTerm) == Right(term)
+
+  property("P3-4: multi-parameter abstraction sugar desugars to nested abstractions") = forAll:
+    (first: Variable, second: Variable, rest: List[Variable], body: Expression) =>
+      val params      = first :: second :: rest
+      val printedBody = termPrinter(body)
+      val expected    = Right(params.foldRight(body)(Abstraction(_, _)))
+      val desugared   = params.foldRight(printedBody)((v, acc) => s"λ${v.name}. $acc")
+      val sugared     = s"${params.map(_.name).mkString(" ")}. $printedBody"
+
+      List(s"λ$sugared", s"\\$sugared", desugared).forall(parse(_) == expected)
