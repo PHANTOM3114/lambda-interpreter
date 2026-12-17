@@ -4,6 +4,8 @@ import cats.parse.Parser
 import cats.parse.Parser0
 import terms.expressions.*
 
+final case class ParseError(offset: Int, message: String)
+
 val lambdaParser: Parser[Unit]     = Parser.charIn('λ', '\\').void
 val dotParser: Parser[Unit]        = Parser.char('.')
 val openParenParser: Parser[Unit]  = Parser.char('(')
@@ -61,3 +63,11 @@ private[parser] lazy val termParser: Parser[Expression] =
       lastArgument.fold(left)(argument => Application(left, argument))
 
   whitespaceParser.with1 *> (abstractionTermParser | application)
+
+private def toParseError(error: Parser.Error): ParseError =
+  val expected = error.expected.toList.map(_.toString).distinct.mkString(", ")
+  val message  = s"Expected $expected".replace("\r", "\\r").replace("\n", "\\n")
+  ParseError(error.failedAtOffset, message)
+
+def parse(input: String): Either[ParseError, Expression] =
+  termParser.parseAll(input).left.map(toParseError)
