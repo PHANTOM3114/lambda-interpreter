@@ -18,6 +18,8 @@ AI used: yes
 | Repository path | Purpose |
 |-----------------|---------|
 | [AGENTS.md](AGENTS.md) | Defines the repository boundary and the checks required before editing files. |
+| [scala-worker.md](ai/skills/mike/scala-worker.md) | Scala implementation, review and verification instructions. |
+| [ai-logger.md](ai/skills/mike/ai-logger.md) | Key prompt selection and reproducibility records. |
 
 <!-- Add one row per setup file used, including skills, custom prompts, rules, commands and tool or MCP configuration. Export relevant account instructions and memory as text under ai/. Omit secrets. -->
 
