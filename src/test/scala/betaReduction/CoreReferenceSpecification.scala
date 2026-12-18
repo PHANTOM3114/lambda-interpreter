@@ -20,10 +20,9 @@ object CoreReferenceSpecification extends Properties("Core references"):
   property("REF6 L1 reduction under a binder") = normal(ref6, 1, identityX)
   property("REF7 L1 argument reduction") = normal(ref7, 1, Application(x, z))
 
-  property("REF8 L1 omega reaches the step limit") =
-    normalization(ref8, 10000) match
-      case Right(LimitReached(term, 10000)) => alphaEq(term, ref8)
-      case _                                => false
+  property("REF8 L1 omega reaches the step limit") = normalization(ref8, 10000) match
+    case Right(LimitReached(term, 10000)) => alphaEq(term, ref8)
+    case _                                => false
 
   property("REF9 L1 normal order skips omega") = normal(ref9, 1, y)
   property("REF10 L1 S K K") = normal(ref10, 4, Abstraction(z, z))

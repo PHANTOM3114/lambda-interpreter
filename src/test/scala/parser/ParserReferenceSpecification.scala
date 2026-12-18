@@ -15,11 +15,9 @@ object ParserReferenceSpecification extends Properties("Parser references"):
   property("REF8 L3 omega") = parse("(λx.x x) (λx.x x)") == Right(ref8)
   property("REF9 L3 nested application") = parse("(λx.y) ((λx.x x) (λx.x x))") == Right(ref9)
 
-  property("REF10 L3 S K K") =
-    parse("(λx y z.x z (y z)) (λx y.x) (λx y.x)") == Right(ref10)
+  property("REF10 L3 S K K") = parse("(λx y z.x z (y z)) (λx y.x) (λx y.x)") == Right(ref10)
 
-  property("REF11 L3 Church addition") =
-    parse("(λm n f x.m f (n f x)) (λf x.f (f x)) (λf x.f (f x))") == Right(ref11)
+  property("REF11 L3 Church addition") = parse("(λm n f x.m f (n f x)) (λf x.f (f x)) (λf x.f (f x))") == Right(ref11)
 
   property("REF12 L3 trailing abstraction") = parse("(λf.f λx.x) λy.y") == Right(ref12)
 
