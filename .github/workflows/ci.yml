@@ -15,9 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: coursier/cache-action@v6
-      - uses: olafurpg/setup-scala@v14
+      - uses: actions/setup-java@v4
         with:
-          java-version: openjdk@1.21.0
+          distribution: temurin
+          java-version: '21'
+      - uses: sbt/setup-sbt@v1
       - name: Compile main
         run: sbt clean compile
       - name: Compile test
@@ -30,9 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: coursier/cache-action@v6
-      - uses: olafurpg/setup-scala@v14
+      - uses: actions/setup-java@v4
         with:
-          java-version: openjdk@1.21.0
+          distribution: temurin
+          java-version: '21'
+      - uses: sbt/setup-sbt@v1
       - name: Run tests
         run: sbt test
 
@@ -43,8 +47,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: coursier/cache-action@v6
-      - uses: olafurpg/setup-scala@v14
+      - uses: actions/setup-java@v4
         with:
-          java-version: openjdk@1.21.0
+          distribution: temurin
+          java-version: '21'
+      - uses: sbt/setup-sbt@v1
       - name: Lint code
         run: sbt scalafmtCheckAll
