@@ -16,7 +16,7 @@
 
 ## Result
 
-Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Reworked the identifier check into isNameChar with one ASCII letter case, separate digit and underscore cases and an atStart flag. firstLetter and nameChar pass different flag values. Resulting commit: pending.
+Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Reworked the identifier check into isNameChar with one ASCII letter case, separate digit and underscore cases and an atStart flag. firstLetter and nameChar pass different flag values. Implementation/result commit: `bb7f2a48e4ea86d55136d1dc953665af21b85e9b` (combined parser and initial parser properties); integrated into main as `41144b6eba3a99a5445d9cc9e24a520ff23ad3cc`.
 
 ## Manual changes afterwards
 

@@ -3,6 +3,7 @@
 - Author: Kira (@kira-hadetska)
 - Tool / model: Gemini TBD / Gemini 4 Neon
 - Starting commit: 81fd66992643c499daf1ebafe7cc622347789bf1
+- Starting commit provenance: retained in a local Git object; not reachable from a named branch; nearest common ancestor with main: eaedb980ce74893fa752dece8326a6d4ffb36caa (not the same starting snapshot).
 - Setup in effect: AGENTS.md
 - Requirements addressed: P3-4, T-1, T-2, T-3, T-4, T-5
 
@@ -91,6 +92,8 @@ object ParserSpecification extends Properties("Parser"):
 
       variants.forall(input => parse(input) == Right(expected))
 ```
+
+Implementation/result commit: `90fb9317e93f29301822906fc01abaa68efcb679` (multi-parameter abstraction property); integrated into main as `41144b6eba3a99a5445d9cc9e24a520ff23ad3cc`.
 
 ## Manual changes afterwards
 Rewrote the generated `P3-4` property in `src/test/scala/parser/ParserSpecification.scala`: switched imports to `terms.generators.{*, given}` and used ScalaCheck `Arbitrary` parameters `(first: Variable, second: Variable, rest: List[Variable], body: Expression)` instead of a dedicated `genParameters` generator (guaranteeing at least two parameters). After technical audition commited changes `90fb9317e93f29301822906fc01abaa68efcb679`.

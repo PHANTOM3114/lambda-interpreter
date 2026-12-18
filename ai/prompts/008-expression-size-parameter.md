@@ -17,6 +17,8 @@ The draft in [PROMPT-007](007-bound-recursive-generators.md) declared `genExpres
 
 The same scala-worker setup as in [PROMPT-006](006-adapt-expression-generators.md) applied.
 
+Implementation/result commit: `520f0cb1267f657bc1b78dbb933498870d1a8f88` (size-bounded generators; design/manual implementation); integrated into main as `4c47aa8f16443a41e6b62729b5b37ae892e6c04e`.
+
 ## Manual changes afterwards
 
 Mykhailo implemented the conditional in `src/test/scala/terms/generators.scala`. At `size == 0` it selected `genVariable`. Otherwise it used the weighted choice of the three generators. He also registered `Arbitrary` instances for `Application` and `Abstraction` alongside those for `Variable` and `Expression`.

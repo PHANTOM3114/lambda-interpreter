@@ -19,7 +19,7 @@ The uncommitted implementation in `src/main/scala/betaReduction/betaRed.scala` a
 
 The agent switched to indentation syntax and TailRec.flatMap. If the left subterm cannot step, betaStepRec now tries the right argument and rebuilds the application with the original left subterm on success. Reduction under abstractions remains pending.
 
-Scala 3.6.2 compilation and four temporary checks passed: right reduction, left priority with exactly one step, no available step, and nested right reduction. No test files were added to the repository. Resulting commit: pending.
+Scala 3.6.2 compilation and four temporary checks passed: right reduction, left priority with exactly one step, no available step, and nested right reduction. No test files were added to the repository. Implementation/result commit: `7446b65212971ef52196fdb670d7868480247e81` (normal-order reduction and normalization); integrated into main as `eaedb980ce74893fa752dece8326a6d4ffb36caa`.
 
 ## Manual changes afterwards
 

@@ -50,9 +50,11 @@ object AlphaEquivalence:
       case _                    => false
 ```
 
+Verified implementation commit: `d2605dd71cf829494fec034fbc44066bd6ede2bc` (verified alpha-equivalence implementation).
+
 ## Manual changes afterwards
 Fixed a type mismatch with the `Abstraction` ADT constructor (`variable: Variable` rather than `String`) by passing `vL.name` and `vR.name` to `envL.updated` and `envR.updated`.
 Flattened the nested `match` expressions (`stack match` and `(left, right) match`) into a single `worklist match` using nested `Frame` patterns to fix an F-10 violation (reducing maximum branching depth from 3 to 2).
 Moved `@tailrec def loop` inside `alphaEq` instead of keeping it as a separate object-level private method.
 Renamed `Frame` fields (`envL`/`envR` -> `envLeft`/`envRight`), `alphaEq` parameters (`t1`/`t2` -> `left`/`right`), and local identifiers in `loop` (`stack` -> `worklist`, `b1`/`b2` -> `bodyL`/`bodyR`, `f1`/`a1`/`f2`/`a2` -> `fL`/`aL`/`fR`/`aR`) for readability.
-Commited changes `50cda4844a385869c693fdd7471e10aa35a2343b`.
+The original log reported `50cda4844a385869c693fdd7471e10aa35a2343b`, which is not available in this repository. The corresponding alpha-equivalence implementation was verified in `d2605dd71cf829494fec034fbc44066bd6ede2bc`.

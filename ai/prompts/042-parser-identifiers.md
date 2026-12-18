@@ -24,7 +24,7 @@
 
 ## Result
 
-Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Started identifier recognition in the existing package stub. The initial lowercase-letter restriction applies to each identifier, not just to the start of the input. Apostrophes are accepted only as a suffix. Resulting commit: pending.
+Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Started identifier recognition in the existing package stub. The initial lowercase-letter restriction applies to each identifier, not just to the start of the input. Apostrophes are accepted only as a suffix. Implementation/result commit: `bb7f2a48e4ea86d55136d1dc953665af21b85e9b` (combined parser and initial parser properties); integrated into main as `41144b6eba3a99a5445d9cc9e24a520ff23ad3cc`.
 
 ## Manual changes afterwards
 

@@ -19,6 +19,8 @@ The assistant recommended keeping the choice of term form in `genExpression` and
 
 The same scala-worker setup as in [PROMPT-006](006-adapt-expression-generators.md) applied.
 
+Implementation/result commit: `520f0cb1267f657bc1b78dbb933498870d1a8f88` (size-bounded generators; design/manual implementation); integrated into main as `4c47aa8f16443a41e6b62729b5b37ae892e6c04e`.
+
 ## Manual changes afterwards
 
 Mykhailo wrapped the application and abstraction generators in `Gen.sized`. In `src/test/scala/terms/generators.scala` he used `Gen.resize(size - 1, genExpression)` for the left and right operands and the abstraction body. The next draft selected the three generators with weights 2, 1 and 1. An intermediate attempt to return `genVariable` from `genApplication` still had a type mismatch.

@@ -3,6 +3,7 @@
 - Author: Kira (@kira-hadetska)
 - Tool / model: Gemini TBD / Gemini 4 Neon
 - Starting commit: 1fd623589bdbef5965fbf20e30655046a7737778
+- Starting commit provenance: preserved on the original branch, outside main; nearest common ancestor with main: bdc6f89428a3b64f9b6ae82ff5b55f7a117d424e (not the same starting snapshot).
 - Setup in effect: AGENTS.md
 - Requirements addressed: P1-2, P1-3, T-1, T-2, T-3, T-4, T-5
 
@@ -62,6 +63,8 @@ object SubstitutionProps extends Properties("SubstitutionProps"):
       freeVars(substitute(t, x, s)) == expected
     }
 ```
+
+Implementation/result commit: `9e240b6cd2196493b9c48b81fd8d2e03253e76c3` (substitution properties); integrated into main as `4c47aa8f16443a41e6b62729b5b37ae892e6c04e`.
 
 ## Manual changes afterwards
 Renamed the test file and suite to `src/test/scala/variables/VariablesProps.scala` (`VariablesProps`); connected the team's actual generators (`genExpression`, `genVariableName`) from `terms.generators.*`; replaced the constructive `genExprAndNonFreeVar` generator in P1-2 with ScalaCheck implication filtering `(!freeVars(t).contains(x)) ==>` over `forAll(genExpression, genVariableName, genExpression)`; adjusted property names.

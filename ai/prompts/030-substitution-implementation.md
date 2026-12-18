@@ -71,6 +71,8 @@ object Substitution:
         .map(Abstraction(abs.variable, _))
 ```
 
+Implementation/result commit: `b1dab33d4358d361c007e8519b09aed3f712487f` (capture-avoiding substitution); integrated into main as `bdc6f89428a3b64f9b6ae82ff5b55f7a117d424e`.
+
 ## Manual changes afterwards
 Extracted the duplicated `allVars` helper into a separate module `src/main/scala/variables/AllVars.scala`, updated `src/main/scala/variables/AlphaConversion.scala` and `src/main/scala/variables/Substitution.scala` to import `AllVars.allVars`, and applied formatting adjustments.
 Commited changes `b1dab33d4358d361c007e8519b09aed3f712487f`

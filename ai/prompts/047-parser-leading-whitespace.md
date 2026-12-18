@@ -15,7 +15,7 @@
 
 ## Result
 
-Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Moved leading whitespace consumption before the choice of abstraction or application in termParser. The regression input is an application with leading spaces. No dedicated whitespace property remains in the current test file; P3-3 is pending. Resulting commit: pending.
+Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Moved leading whitespace consumption before the choice of abstraction or application in termParser. The regression input is an application with leading spaces. No dedicated whitespace property remains in the current test file; P3-3 is pending. Implementation/result commit: `bb7f2a48e4ea86d55136d1dc953665af21b85e9b` (combined parser and initial parser properties); integrated into main as `41144b6eba3a99a5445d9cc9e24a520ff23ad3cc`.
 
 ## Manual changes afterwards
 

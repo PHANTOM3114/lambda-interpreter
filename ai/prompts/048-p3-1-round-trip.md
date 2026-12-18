@@ -16,7 +16,7 @@
 
 ## Result
 
-Working tree: `src/test/scala/parser/ParserSpecification.scala` (uncommitted on L3). Explained structural comparison of the parsed result with Right(term) rather than comparing hash codes. Resulting commit: pending.
+Working tree: `src/test/scala/parser/ParserSpecification.scala` (uncommitted on L3). Explained structural comparison of the parsed result with Right(term) rather than comparing hash codes. Implementation/result commit: `bb7f2a48e4ea86d55136d1dc953665af21b85e9b` (combined parser and initial parser properties); integrated into main as `41144b6eba3a99a5445d9cc9e24a520ff23ad3cc`.
 
 ## Manual changes afterwards
 

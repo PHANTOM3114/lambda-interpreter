@@ -25,5 +25,7 @@
 ## Result
 Validated the binder-depth DFS approach for L1-4 (confirming compliance with shadowing rules and the prohibition on building de Bruijn terms) and identified F-9 stack-safety (explicit worklist or trampoline) and F-10 branching-depth constraints. No files were created or modified directly; this design formed the basis for PROMPT-029.
 
+Verified implementation commit: `d2605dd71cf829494fec034fbc44066bd6ede2bc` (verified alpha-equivalence implementation).
+
 ## Manual changes afterwards
 none

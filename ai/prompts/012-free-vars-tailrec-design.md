@@ -14,5 +14,7 @@
 ## Result
 Verification of the worklist-based `@tailrec` algorithm and identification of missing `rest`/`acc` propagation in recursive calls and F-10 branching-depth limits. No files were modified directly by AI; the validated design was implemented by hand in `src/main/scala/variables/FreeVariables.scala` (commit `d0bca064b148622b0cbdd1ff5e438a8657dacb4a`).
 
+Implementation/result commit: `d0bca064b148622b0cbdd1ff5e438a8657dacb4a` (free-variable implementation); integrated into main as `ef9401fb5d15cbffb9c4b6d51f6d10fe4997f9af`.
+
 ## Manual changes afterwards
 Manually implemented `FreeVariables.scala`, including preserving `rest`/`acc` and flattening pattern matches to satisfy F-10.

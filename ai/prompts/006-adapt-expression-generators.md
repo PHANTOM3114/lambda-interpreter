@@ -22,6 +22,8 @@ The assistant suggested using `Gen.oneOf` for the limited name pool, choosing am
 
 The session also used the scala-worker skill, which has not yet been exported to the repository.
 
+Implementation/result commit: `520f0cb1267f657bc1b78dbb933498870d1a8f88` (size-bounded generators; design/manual implementation); integrated into main as `4c47aa8f16443a41e6b62729b5b37ae892e6c04e`.
+
 ## Manual changes afterwards
 
 Mykhailo selected the names `x`, `y`, `z`, `p` and `q` and started adapting the size logic. By the next recorded review, the model file had moved from `src/main/scala/terms/terms.scala` to `src/main/scala/terms/expressions.scala`, the enclosing object was named `expressions`, and the generator imported `terms.expressions.*`.

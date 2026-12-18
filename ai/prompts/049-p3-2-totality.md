@@ -15,7 +15,7 @@
 
 ## Result
 
-Working tree: `src/test/scala/parser/ParserSpecification.scala` (uncommitted on L3). Reviewed the existing round trip and changed the totality check from printed valid terms to arbitrary strings. The initial revision used Try(...).isSuccess to accept both Left and Right. Resulting commit: pending.
+Working tree: `src/test/scala/parser/ParserSpecification.scala` (uncommitted on L3). Reviewed the existing round trip and changed the totality check from printed valid terms to arbitrary strings. The initial revision used Try(...).isSuccess to accept both Left and Right. No separate commit of this intermediate version; the revised property was committed in `bb7f2a48e4ea86d55136d1dc953665af21b85e9b` and integrated into main as `41144b6eba3a99a5445d9cc9e24a520ff23ad3cc`.
 
 ## Manual changes afterwards
 

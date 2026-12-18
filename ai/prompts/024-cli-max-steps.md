@@ -16,7 +16,7 @@
 
 ## Result
 
-Started from the local CLI draft described in “Stage console handling and term evaluation separately”. Changed src/main/scala/cliParser/cliParser.scala and src/main/scala/Main.scala. parseMaxSteps returned Either[String, Int], defaulting to 10000 and rejecting invalid limits and unexpected arguments. Main printed “placholder” on success or an error on stderr with exit code 1. Direct Scala 3.6.2 compilation and nine JVM checks passed; sbt could not acquire its boot lock. Resulting commit: pending.
+Started from the local CLI draft described in “Stage console handling and term evaluation separately”. Changed src/main/scala/cliParser/cliParser.scala and src/main/scala/Main.scala. parseMaxSteps returned Either[String, Int], defaulting to 10000 and rejecting invalid limits and unexpected arguments. Main printed “placholder” on success or an error on stderr with exit code 1. Direct Scala 3.6.2 compilation and nine JVM checks passed; sbt could not acquire its boot lock. Implementation/result commit: `a0c2ac97e440b96e919d15af142df69a58e63593` (combined initial CLI implementation; rebased as a684017d090bb9e6430ba9b12e0ccb365b1dd266); integrated into main as `d93609eb757b7faf00b42b4bda21591687071224`.
 
 ## Manual changes afterwards
 

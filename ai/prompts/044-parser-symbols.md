@@ -15,7 +15,7 @@
 
 ## Result
 
-Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Defined cats-parse parsers for λ and backslash, the dot and both parentheses. Resulting commit: pending.
+Working tree: `src/main/scala/parser/parser.scala` (uncommitted on L3). Defined cats-parse parsers for λ and backslash, the dot and both parentheses. Implementation/result commit: `bb7f2a48e4ea86d55136d1dc953665af21b85e9b` (combined parser and initial parser properties); integrated into main as `41144b6eba3a99a5445d9cc9e24a520ff23ad3cc`.
 
 ## Manual changes afterwards
 

@@ -18,7 +18,7 @@
 
 Continued the uncommitted L4 work described in “Investigate unexpected batch file contents”, including the rename to Batch.packetHandler. Created src/main/scala/cliParser/Interactive.scala and updated src/main/scala/Main.scala. A tail-recursive UTF-8 input loop calls a supplied line handler and flushes each response immediately. It stops silently on an exact :quit line or EOF. Main supplies the temporary “Not implemented yet” handler. Integration with Processing.line and the final L4-2 result format remains pending.
 
-Direct Scala 3.6.2 compilation and JVM checks passed for immediate replies, blank lines, exact command matching, EOF, CRLF, 10,000 lines and batch mode. No sbt test suite was run. Resulting commit: pending.
+Direct Scala 3.6.2 compilation and JVM checks passed for immediate replies, blank lines, exact command matching, EOF, CRLF, 10,000 lines and batch mode. No sbt test suite was run. Implementation/result commit: `a0c2ac97e440b96e919d15af142df69a58e63593` (combined initial CLI implementation; rebased as a684017d090bb9e6430ba9b12e0ccb365b1dd266); integrated into main as `d93609eb757b7faf00b42b4bda21591687071224`.
 
 ## Manual changes afterwards
 

@@ -13,7 +13,7 @@
 
 ## Result
 
-Continued the uncommitted “Implement UTF-8 batch processing” changes. Observed three placeholders in input.txt and an empty output.txt. The command used --input input.txt --output output.txt --max-steps 500. The compiled class did not reproduce the issue on temporary files. Updated src/main/scala/cliParser/Batch.scala to resolve absolute paths, prepare the result before opening the writer and report both paths and line count. Updated src/main/scala/Main.scala to forward the message. Direct Scala 3.6.2 compilation and 14 JVM checks passed. The sandbox blocked the sbt boot socket. The cause was not established. Resulting commit: pending.
+Continued the uncommitted “Implement UTF-8 batch processing” changes. Observed three placeholders in input.txt and an empty output.txt. The command used --input input.txt --output output.txt --max-steps 500. The compiled class did not reproduce the issue on temporary files. Updated src/main/scala/cliParser/Batch.scala to resolve absolute paths, prepare the result before opening the writer and report both paths and line count. Updated src/main/scala/Main.scala to forward the message. Direct Scala 3.6.2 compilation and 14 JVM checks passed. The sandbox blocked the sbt boot socket. The cause was not established. Implementation/result commit: `a0c2ac97e440b96e919d15af142df69a58e63593` (combined initial CLI implementation; rebased as a684017d090bb9e6430ba9b12e0ccb365b1dd266); integrated into main as `d93609eb757b7faf00b42b4bda21591687071224`.
 
 ## Manual changes afterwards
 

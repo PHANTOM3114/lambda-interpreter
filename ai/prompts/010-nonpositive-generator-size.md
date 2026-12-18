@@ -17,6 +17,8 @@ For the boundary issue in [PROMPT-009](009-generator-boundary-review.md), the as
 
 The same scala-worker setup as in [PROMPT-006](006-adapt-expression-generators.md) applied.
 
+Implementation/result commit: `520f0cb1267f657bc1b78dbb933498870d1a8f88` (size-bounded generators; design/manual implementation); integrated into main as `4c47aa8f16443a41e6b62729b5b37ae892e6c04e`.
+
 ## Manual changes afterwards
 
 Mykhailo changed the guard from `size == 0` to `size <= 0` in `src/test/scala/terms/generators.scala`. Direct calls to the specialized generators at zero still pass -1 to their children, which now generate only variables. A subsequent check of 1,000 samples per generator at size zero found maximum depths of 0 for expressions and 1 for both applications and abstractions. These checks exercised the generators only. The P1-1 properties were still absent and the generator file was uncommitted at logging time.

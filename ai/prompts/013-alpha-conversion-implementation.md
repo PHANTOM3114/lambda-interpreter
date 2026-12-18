@@ -3,6 +3,7 @@
 - Author: Kira (@kira-hadetska)
 - Tool / model: Gemini TBD / Gemini 4 Neon
 - Starting commit: d0bca064b148622b0cbdd1ff5e438a8657dacb4a
+- Starting commit provenance: retained in a local Git object; not reachable from a named branch; nearest common ancestor with main: c05007c73a3a94085ed2e4f41aab398e05e7eee6 (not the same starting snapshot).
 - Setup in effect: AGENTS.md
 - Requirements addressed: L1-3, F-5, F-7, F-9, F-10, L1-8
 
@@ -96,6 +97,8 @@ object AlphaConversion:
       tailcall(renameRec(body, from, to))
         .map(newBody => Abstraction(Variable(param), newBody))
 ```
+
+Implementation/result commit: `4fd16824795cfd35bbe3a841936e57f22dc778df` (alpha-conversion implementation); integrated into main as `ef9401fb5d15cbffb9c4b6d51f6d10fe4997f9af`.
 
 ## Manual changes afterwards
 Refactored the generated code before committing: replaced pattern-match destructuring in `alphaConvert` with `abs.variable.name` and `abs.expression`; made `freshName` public, moved recursion into an inner `@tailrec def loop`, and started candidate generation from `base + "'"` instead of `base`; passed `abs @ Abstraction(_, _)` directly to `renameAbs` to reuse `abs` and `abs.variable` without unnecessary node reconstruction.

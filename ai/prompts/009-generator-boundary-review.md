@@ -19,6 +19,8 @@ Direct calls to `genApplication` and `genAbstraction` at size zero passed -1 to 
 
 The same scala-worker setup as in [PROMPT-006](006-adapt-expression-generators.md) applied.
 
+Implementation/result commit: `520f0cb1267f657bc1b78dbb933498870d1a8f88` (size-bounded generators; design/manual implementation); integrated into main as `4c47aa8f16443a41e6b62729b5b37ae892e6c04e`.
+
 ## Manual changes afterwards
 
 No code change was observed between this review and the discussion of error handling in [PROMPT-010](010-nonpositive-generator-size.md).

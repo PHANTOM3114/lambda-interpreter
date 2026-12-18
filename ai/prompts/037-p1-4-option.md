@@ -4,6 +4,7 @@
 - Author: Mykhailo (@PHANTOM3114)
 - Tool / model: Codex (Codex Desktop 26.1212.32238) / GPT-6.3 Astra (coding agent)
 - Starting commit: 7446b65212971ef52196fdb670d7868480247e81
+- Starting commit provenance: retained in a local Git object; not reachable from a named branch; nearest common ancestor with main: 4c47aa8f16443a41e6b62729b5b37ae892e6c04e (not the same starting snapshot).
 - Setup in effect: AGENTS.md; scala-worker
 - Requirements addressed: P1-4
 
@@ -17,7 +18,7 @@
 
 The working tree included uncommitted tests not present in the starting commit.
 
-The unfinished betaReductionSpecification.scala passed an Option[Expression] to freeVars. The agent matched Some to check subsetOf and accepted None. 100 cases passed. The next request replaced this approach. Resulting commit: pending.
+The unfinished betaReductionSpecification.scala passed an Option[Expression] to freeVars. The agent matched Some to check subsetOf and accepted None. 100 cases passed. The next request replaced this approach. No separate commit of this intermediate version; the revised property was committed in `479cd3d8c5362fb1aec7396e11ea2a41616b2e52` and integrated into main as `eaedb980ce74893fa752dece8326a6d4ffb36caa`.
 
 ## Manual changes afterwards
 
